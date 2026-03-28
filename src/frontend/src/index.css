@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.97 0.007 245;
+    --foreground: 0.18 0.022 265;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.022 265;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.022 265;
+    --primary: 0.52 0.185 258;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.93 0.012 250;
+    --secondary-foreground: 0.18 0.022 265;
+    --muted: 0.95 0.008 250;
+    --muted-foreground: 0.46 0.022 260;
+    --accent: 0.72 0.16 52;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 1 0 0;
+    --border: 0.93 0.012 250;
+    --input: 0.93 0.012 250;
+    --ring: 0.52 0.185 258;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Print styles for PDF download */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .print-resume-only,
+  .print-resume-only * {
+    visibility: visible !important;
+  }
+  .print-resume-only {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+  @page {
+    margin: 0.5in;
+    size: letter;
+  }
+}
